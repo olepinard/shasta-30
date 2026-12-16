@@ -5,10 +5,12 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var p = e.parameter;
     if (p.type === 'formal') {
-      // rsvp.html: paid RSVPs. "Paid?" is filled in by hand when the Venmo arrives.
+      // index.html: paid RSVPs. Tick "Paid?" by hand when the Venmo or PayPal arrives.
       var formal = ss.getSheetByName('Formal RSVPs') || ss.insertSheet('Formal RSVPs');
-      if (formal.getLastRow() === 0) formal.appendRow(['Timestamp', 'Name', 'Email', 'Phone', 'Amount due', 'Paid?']);
-      formal.appendRow([new Date(), p.name, p.email, "'" + p.phone, Number(p.amount) || '', '']);
+      if (formal.getLastRow() === 0) formal.appendRow(['Timestamp', 'Name', 'Phone', 'Spots', 'Amount due', 'Paid?', 'Help with']);
+      // The leading ' keeps Sheets from treating typed text as a formula.
+      formal.appendRow([new Date(), "'" + p.name, "'" + p.phone, Number(p.spots) || 1, Number(p.amount) || '', false, "'" + (p.help || '')]);
+      formal.getRange(formal.getLastRow(), 6).insertCheckboxes();
     } else {
       var sheet = ss.getSheetByName('RSVPs') || ss.insertSheet('RSVPs');
       if (sheet.getLastRow() === 0) sheet.appendRow(['Timestamp', 'Name', 'Email', 'Phone', '+1s']);

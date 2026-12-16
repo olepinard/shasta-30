@@ -20,17 +20,19 @@ Within ~1 minute, kempquinoctave.com shows the change. You can watch the build u
 
 ## Files
 
-- `index.html` — the entire site in one file (photos, fonts, and logic all inlined). It's a **compiled bundle** exported from Claude Design. The visible page HTML lives inside the `<script type="__bundler/template">` block as a JSON-escaped string.
-- `apps-script.gs` — the Google Apps Script web app that receives RSVP submissions and appends them to the "RSVPs" tab of the Google Sheet (Timestamp, Name, Email, Phone, +1s).
+- `index.html` — the homepage: the formal RSVP form, then Venmo / PayPal payment buttons. Plain HTML, edit it directly. The price, Venmo handle and PayPal email are at the top of its script (the dollar amounts in the intro text and ticket options are separate).
+- `assets/rsvp/` — photo and fonts for the homepage.
+- `details.html` — the original invite and FAQ, now info only: no RSVP form, just a link back to the homepage (photos, fonts, and logic all inlined). It's a **compiled bundle** exported from Claude Design. The visible page HTML lives inside the `<script type="__bundler/template">` block as a JSON-escaped string.
+- `apps-script.gs` — a copy of the Google Apps Script that writes submissions to the Google Sheet: homepage RSVPs go to the "Formal RSVPs" tab. (The "RSVPs" tab holds the earlier "I'm Interested" sign-ups from the old homepage.) **Pushing does not update it**: paste it into the Sheet's Extensions → Apps Script, then Deploy → Manage deployments → Edit → New version.
 - `netlify.toml` — Netlify config (no build step; publish directory is the repo root).
 
-The RSVP form POSTs (`no-cors`, form-encoded: `name`, `email`, `phone`, `plusOnes`) to the Apps Script endpoint, which records each submission in the Sheet.
+The RSVP form POSTs (`no-cors`, form-encoded) to the Apps Script endpoint, sending `type=formal` plus `name`, `phone`, `spots`, `amount`, `help`.
 
-## Editing the site
+## Editing the details page
 
-**Big design/content changes** — edit in Claude Design and re-export `index.html`, then commit + push the new file. This is the cleanest path because `index.html` is a compiled bundle.
+**Big design/content changes** — edit in Claude Design and re-export `details.html`, then commit + push the new file. This is the cleanest path because `details.html` is a compiled bundle.
 
-**Small text/style tweaks** — you *can* edit directly inside the `__bundler/template` string in `index.html`: find the text, change it, and keep the surrounding JSON escaping (`\"`, `/`, `\n`) intact. **Always preview locally first** by opening `index.html` in a browser before pushing.
+**Small text/style tweaks** — you *can* edit directly inside the `__bundler/template` string in `details.html`: find the text, change it, and keep the surrounding JSON escaping (`\"`, `/`, `\n`) intact. **Always preview locally first** by opening `details.html` in a browser before pushing.
 
 ## For collaborators (friends)
 

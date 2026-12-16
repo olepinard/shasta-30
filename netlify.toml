@@ -1,3 +1,14 @@
 [build]
   publish = "."
   command = ""
+
+# The RSVP page used to live at /rsvp; it is now the homepage.
+[[redirects]]
+  from = "/rsvp"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/rsvp.html"
+  to = "/"
+  status = 301
